@@ -30,7 +30,7 @@ public class GridSquare : MonoBehaviour
     public void ActiveSquare()
     {
         hooverImage.gameObject.SetActive(false);
-        hooverImage.gameObject.SetActive(true);
+        activeImage.gameObject.SetActive(true);
         Selected = true;
         SquareOccupied = true;
     }
