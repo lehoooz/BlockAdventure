@@ -1,0 +1,184 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+
+public class Shape : MonoBehaviour
+{
+    public GameObject squareShapeImage;
+
+    //[HideInInspector]
+    public ShapeData CurrentShapeData;
+
+    private List<GameObject> _currentShape = new List<GameObject>();
+
+    void Start()
+    {
+        RequestNewShape(CurrentShapeData);
+    }
+
+    public void RequestNewShape(ShapeData shapeData)
+    {
+        CreateShape(shapeData);
+    }
+
+    public void CreateShape(ShapeData shapeData)
+    {
+        CurrentShapeData = shapeData;
+        var totalSquareNumber = GetNumberOfSquares(shapeData);
+
+        while (_currentShape.Count <= totalSquareNumber)
+        {
+            _currentShape.Add(Instantiate(squareShapeImage, transform) as GameObject);
+        }
+
+        foreach (var square in _currentShape)
+        {
+            square.gameObject.transform.position = Vector3.zero;
+            square.gameObject.SetActive(false);
+        }
+
+        var squareRect = squareShapeImage.GetComponent<RectTransform>();
+        var moveDistance = new Vector2(squareRect.rect.width * squareRect.localScale.x,
+            squareRect.rect.height * squareRect.localScale.y);
+
+        int currentIndexInList = 0;
+
+        //set positions to form final shape
+        for (var row = 0; row < shapeData.rows; row++)
+        {
+            for (var column = 0; column < shapeData.columns; column++)
+            {
+                if (shapeData.board[row].column[column])
+                {
+                    _currentShape[currentIndexInList].SetActive(true);
+                    _currentShape[currentIndexInList].GetComponent<RectTransform>().localPosition =
+                        new Vector2(GetXPositionForShapeSquare(shapeData, column, moveDistance),
+                        GetYPositionForShapeSquare(shapeData, row, moveDistance));
+
+                    currentIndexInList++;
+                }
+            }
+        }
+    }
+
+    private float GetYPositionForShapeSquare(ShapeData shapeData, int row, Vector2 moveDistance)
+    {
+        float shiftOnY = 0f;
+
+        if (shapeData.rows > 1)
+        {
+            if (shapeData.rows % 2 != 0)
+            {
+                var middleSqaureIndex = (shapeData.rows - 1) / 2;
+                var multiplier = (shapeData.rows - 1) / 2;
+
+                if (row < middleSqaureIndex) //move it on minus
+                {
+                    shiftOnY = moveDistance.y * 1;
+                    shiftOnY *= multiplier;
+                }
+                else if (row > middleSqaureIndex) //move it on plus
+                {
+                    shiftOnY = moveDistance.y * -1;
+                    shiftOnY *= multiplier;
+                }
+            }
+            else
+            {
+                var middleSqaureIndex2 = (shapeData.rows == 2) ? 1 : (shapeData.rows / 2);
+                var middleSqaureIndex1 = (shapeData.rows == 2) ? 0 : shapeData.rows - 2;
+                var multiplier = shapeData.rows / 2;
+
+                if (row == middleSqaureIndex1 || row == middleSqaureIndex2)
+                {
+                    if (row == middleSqaureIndex2)
+                        shiftOnY = (moveDistance.y / 2) * -1;
+
+                    if (row == middleSqaureIndex1)
+                        shiftOnY = (moveDistance.y / 2);
+                }
+
+                if (row < middleSqaureIndex1 && row < middleSqaureIndex2) //move it on minus
+                {
+                    shiftOnY = moveDistance.y * 1;
+                    shiftOnY *= multiplier;
+                }
+                else if (row > middleSqaureIndex1 && row > middleSqaureIndex2) //move it on plus
+                {
+                    shiftOnY = moveDistance.y * -1;
+                    shiftOnY *= multiplier;
+                }
+            }
+        }
+
+        return shiftOnY;
+    }
+
+    private float GetXPositionForShapeSquare(ShapeData shapeData, int column, Vector2 moveDistance)
+    {
+        float shiftOnX = 0f;
+
+        if (shapeData.columns > 1) //Vertical position calculation
+        {
+            if (shapeData.columns % 2 != 0)
+            {
+                var middleSquareIndex = (shapeData.columns - 1) / 2;
+                var multiplier = (shapeData.columns - 1) / 2;
+
+                if (column < middleSquareIndex) //move it on the negative
+                {
+                    shiftOnX = moveDistance.x * -1;
+                    shiftOnX *= multiplier;
+                }
+                else if (column > middleSquareIndex) //move it on plus
+                {
+                    shiftOnX = moveDistance.x * 1;
+                    shiftOnX *= multiplier;
+                }
+            }
+            else
+            {
+                var middleSqaureIndex2 = (shapeData.columns == 2) ? 1 : (shapeData.columns / 2);
+                var middleSqaureIndex1 = (shapeData.columns == 2) ? 0 : shapeData.columns - 1;
+                var multiplier = shapeData.columns / 2;
+
+                if (column == middleSqaureIndex1 || column == middleSqaureIndex2)
+                {
+                    if (column == middleSqaureIndex2)
+                        shiftOnX = moveDistance.x / 2;
+                    if (column == middleSqaureIndex1)
+                        shiftOnX = (moveDistance.x / 2) * -1;
+                }
+
+                if (column < middleSqaureIndex1 && column < middleSqaureIndex2) //move it on negative
+                {
+                    shiftOnX = moveDistance.x * -1;
+                    shiftOnX *= multiplier;
+                }
+                else if (column > middleSqaureIndex1 && column > middleSqaureIndex2) //move it on plus
+                {
+                    shiftOnX = moveDistance.x * 1;
+                    shiftOnX *= multiplier;
+                }
+            }
+        }
+
+        return shiftOnX;
+    }
+
+    private int GetNumberOfSquares(ShapeData shapeData)
+    {
+        int number = 0;
+
+        foreach (var rowData in shapeData.board)
+        {
+            foreach (var active in rowData.column)
+            {
+                if (active)
+                    number++;
+            }
+        }
+
+        return number;
+    }
+}
