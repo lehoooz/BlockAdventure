@@ -16,6 +16,15 @@ public class Grid : MonoBehaviour
 
     private Vector2 _offset = new Vector2(0.0f, 0.0f);
     private List<GameObject> _gridSquare = new List<GameObject>();
+
+    private void OnEnable()
+    {
+        GameEvent.CheckIfShapeCanBePlaced += CheckIfShapeCanBePlaced;
+    }
+    private void OnDisable()
+    {
+        GameEvent.CheckIfShapeCanBePlaced -= CheckIfShapeCanBePlaced;
+    }
     void Start()
     {
         CreateGrid();
@@ -88,5 +97,17 @@ public class Grid : MonoBehaviour
         }
     }
 
+    private void CheckIfShapeCanBePlaced()
+    {
+        foreach (var square in _gridSquare)
+        {
+            var gridSquare = square.GetComponent<GridSquare>();
+
+            if (gridSquare.CanWeUseThisSquare() == true)
+            {
+                gridSquare.ActiveSquare();
+            }
+        }
+    }
 
 }

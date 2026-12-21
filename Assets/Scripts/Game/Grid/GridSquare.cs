@@ -20,6 +20,21 @@ public class GridSquare : MonoBehaviour
         Selected = false;
         SquareOccupied = false;
     }
+
+    //temp function. remove it
+    public bool CanWeUseThisSquare()
+    {
+        return hooverImage.gameObject.activeSelf;
+    }
+
+    public void ActiveSquare()
+    {
+        hooverImage.gameObject.SetActive(false);
+        hooverImage.gameObject.SetActive(true);
+        Selected = true;
+        SquareOccupied = true;
+    }
+
     public void SetImage(bool setFirstImage)
     {
         normalImage.GetComponent<Image>().sprite = setFirstImage ? normalImages[1] : normalImages[0];
