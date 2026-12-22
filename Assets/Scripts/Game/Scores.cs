@@ -34,7 +34,7 @@ public class Scores : MonoBehaviour
     {
         bestScore_ = BinaryDataStream.Read<BestScoreData>(bestScoreKey_);
         yield return new WaitForEndOfFrame();
-        Debug.Log("Read Best Score = " + bestScore_.score);
+        GameEvent.UpdateBestScoreBar(currentScores_, bestScore_.score);
     }
 
     void Start()
@@ -67,8 +67,10 @@ public class Scores : MonoBehaviour
         if (currentScores_ > bestScore_.score)
         {
             newBestScore = true;
-            bestScore_.score = currentScores_; 
+            bestScore_.score = currentScores_;
+            SaveBestScore(true);
         }
+        GameEvent.UpdateBestScoreBar(currentScores_, bestScore_.score);
         UpdateScoreText();
     }
 
