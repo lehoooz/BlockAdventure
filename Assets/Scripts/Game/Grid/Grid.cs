@@ -14,23 +14,34 @@ public class Grid : MonoBehaviour
     public Vector2 startPosisition = new Vector2(0.0f, 0.0f);
     public float squareScale = 0.5f;
     public float everySquareOffset = 0.0f;
+    public SquareTextureData squareTextureData;
 
     private Vector2 _offset = new Vector2(0.0f, 0.0f);
     private List<GameObject> _gridSquare = new List<GameObject>();
     private LineIndicator _lineIndicator;
 
+    private Config.SquareColor currentActiveSquareColor = Config.SquareColor.NotSet;
+
     private void OnEnable()
     {
         GameEvent.CheckIfShapeCanBePlaced += CheckIfShapeCanBePlaced;
+        GameEvent.UpdateSquareColor += OnUpdateSquareColor;
     }
     private void OnDisable()
     {
         GameEvent.CheckIfShapeCanBePlaced -= CheckIfShapeCanBePlaced;
+        GameEvent.UpdateSquareColor -= OnUpdateSquareColor;
     }
     void Start()
     {
         _lineIndicator = GetComponent<LineIndicator>();
         CreateGrid();
+        currentActiveSquareColor = squareTextureData.activeSquareTextures[0].squareColor;
+    }
+
+    private void OnUpdateSquareColor(Config.SquareColor color)
+    {
+        currentActiveSquareColor = color;
     }
 
     private void CreateGrid()
@@ -124,7 +135,7 @@ public class Grid : MonoBehaviour
         {
             foreach(var squareIndex in squareIndexes)
             {
-                _gridSquare[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard();
+                _gridSquare[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard(currentActiveSquareColor);
             }
 
             var shapeLeft = 0;

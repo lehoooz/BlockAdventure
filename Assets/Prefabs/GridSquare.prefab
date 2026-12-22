@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 5816321332723839765}
   - component: {fileID: 6484419928590771302}
   - component: {fileID: 6884965392925851700}
+  - component: {fileID: 8387727692508787707}
   m_Layer: 5
   m_Name: ActiveImage
   m_TagString: Untagged
@@ -150,6 +151,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8387727692508787707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029894205041841653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a8209767ddf93845ae3ad4c7049e3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SectiveImageColotrSelector
+  squareTextureData: {fileID: 11400000, guid: 32b94448687abbd4a8a66ebce3f3bd0f, type: 2}
+  updateImageOnRechedTreshold: 0
 --- !u!1 &5364699513033355638
 GameObject:
   m_ObjectHideFlags: 0

@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3722061755927728068}
   - component: {fileID: 2369109189667103163}
+  - component: {fileID: 1132672617609482145}
   - component: {fileID: 3262540293436194163}
   - component: {fileID: 886284116437714263}
   - component: {fileID: 7832677363938165700}
@@ -124,6 +125,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8894672177716250107}
   m_CullTransparentMesh: 1
+--- !u!114 &1132672617609482145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8894672177716250107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a8209767ddf93845ae3ad4c7049e3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SectiveImageColotrSelector
+  squareTextureData: {fileID: 11400000, guid: 32b94448687abbd4a8a66ebce3f3bd0f, type: 2}
+  updateImageOnRechedTreshold: 1
 --- !u!50 &3262540293436194163
 Rigidbody2D:
   serializedVersion: 5
