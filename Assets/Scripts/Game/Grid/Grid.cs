@@ -197,6 +197,8 @@ public class Grid : MonoBehaviour
             //play bonus animation
         }
 
+        var totalScores = 10 * completedLines;
+        GameEvent.AddScore(totalScores);
         //add score
     }
 
