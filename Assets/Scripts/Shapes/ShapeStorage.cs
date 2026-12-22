@@ -6,16 +6,16 @@ public class ShapeStorage : MonoBehaviour
     public List<ShapeData> shapeData;
     public List<Shape> shapeList;
 
-
-    private void OnDisable()
+    private void OnEnable()
     {
         GameEvent.RequestNewShape += RequestNewShape;
     }
-
-    private void OnEnable()
+    private void OnDisable()
     {
         GameEvent.RequestNewShape -= RequestNewShape;
     }
+
+    
     void Start()
     {
         foreach (var shape in shapeList)

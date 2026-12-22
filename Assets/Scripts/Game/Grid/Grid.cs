@@ -135,11 +135,15 @@ public class Grid : MonoBehaviour
                 }
             }
 
-            currentSelectedShape.DeactivateShape();
+            
 
             if (shapeLeft == 0)
             {
                 GameEvent.RequestNewShape();
+            }
+            else
+            {
+                GameEvent.SetShapeInActive();
             }
         }
         else
