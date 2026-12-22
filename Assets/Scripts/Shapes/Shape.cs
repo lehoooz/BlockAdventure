@@ -12,6 +12,8 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler, IBe
     [HideInInspector]
     public ShapeData CurrentShapeData;
 
+    public int totalSquareNumber { get; set; }
+
     private List<GameObject> _currentShape = new List<GameObject>();
     private Vector3 _shapeStartScale;
     private RectTransform _transform; 
@@ -35,6 +37,14 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler, IBe
         return _transform.localPosition == _startPosition;
     }
 
+    private void OnEnable()
+    {
+        GameEvent.MoveShapeToStartPosition += MoveShapeToStartPosition;
+    }
+    private void OnDisable()
+    {
+        GameEvent.MoveShapeToStartPosition -= MoveShapeToStartPosition;
+    }
     public bool IsAnyOfShapeSquareActive()
     {
         foreach (var square in _currentShape)
@@ -85,7 +95,7 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler, IBe
     public void CreateShape(ShapeData shapeData)
     {
         CurrentShapeData = shapeData;
-        var totalSquareNumber = GetNumberOfSquares(shapeData);
+        totalSquareNumber = GetNumberOfSquares(shapeData);
 
         while (_currentShape.Count <= totalSquareNumber)
         {
@@ -278,5 +288,10 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler, IBe
     public void OnPointerDown(PointerEventData eventData)
     {
 
+    }
+
+    public void MoveShapeToStartPosition()
+    {
+        _transform.transform.localPosition = _startPosition;
     }
 }
