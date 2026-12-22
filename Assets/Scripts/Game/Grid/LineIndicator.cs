@@ -38,6 +38,40 @@ public class LineIndicator : MonoBehaviour
         0,1,2,3,4,5,6,7,8
     };
 
+    private (int, int) GetSquarePosition(int sqaure_index)
+    {
+        int pos_row = -1;
+        int pos_col = -1;
+
+        for (int row = 0; row < 9; row++)
+        {
+            for (int col = 0; col < 9; col++)
+            {
+                if (line_data[row, col] == sqaure_index)
+                {
+                    pos_row = row;
+                    pos_col = col;
+                }
+            }
+        }
+
+        return (pos_row, pos_col);
+    }
+
+    public int[] GetVerticalline(int square_index)
+    {
+        int[] line = new int[9];
+
+        var square_position_col = GetSquarePosition(square_index).Item2;
+
+        for (int index = 0; index < 9; index++)
+        {
+            line[index] = line_data[index, square_position_col];
+        }
+
+        return line;
+    }
+
     public int GetGridSquareIndex(int square)
     {
         for (int row = 0; row < 9; row++)
