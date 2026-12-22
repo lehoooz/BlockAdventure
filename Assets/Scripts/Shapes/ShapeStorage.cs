@@ -14,8 +14,6 @@ public class ShapeStorage : MonoBehaviour
     {
         GameEvent.RequestNewShape -= RequestNewShape;
     }
-
-    
     void Start()
     {
         foreach (var shape in shapeList)

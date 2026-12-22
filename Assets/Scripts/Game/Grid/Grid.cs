@@ -17,6 +17,7 @@ public class Grid : MonoBehaviour
 
     private Vector2 _offset = new Vector2(0.0f, 0.0f);
     private List<GameObject> _gridSquare = new List<GameObject>();
+    private LineIndicator _lineIndicator;
 
     private void OnEnable()
     {
@@ -28,6 +29,7 @@ public class Grid : MonoBehaviour
     }
     void Start()
     {
+        _lineIndicator = GetComponent<LineIndicator>();
         CreateGrid();
     }
 
@@ -49,7 +51,7 @@ public class Grid : MonoBehaviour
                 _gridSquare[_gridSquare.Count - 1].GetComponent<GridSquare>().SquareIndex = square_index;
                 _gridSquare[_gridSquare.Count - 1].transform.SetParent(this.transform);
                 _gridSquare[_gridSquare.Count - 1].transform.localScale = new Vector3(squareScale, squareScale, squareScale);
-                _gridSquare[_gridSquare.Count - 1].GetComponent<GridSquare>().SetImage(square_index % 2 == 0);
+                _gridSquare[_gridSquare.Count - 1].GetComponent<GridSquare>().SetImage(_lineIndicator.GetGridSquareIndex(square_index) % 2 == 0);
                 square_index++;
             }
         }
