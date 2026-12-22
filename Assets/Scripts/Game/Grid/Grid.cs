@@ -205,7 +205,7 @@ public class Grid : MonoBehaviour
 
         if (completedLines > 2)
         {
-            //play bonus animation
+            GameEvent.ShowCongratulationWritings();
         }
 
         //add score
